@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arch Ann — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso: #33251b;
+      --griotte:  #41140e;
+      --lait:     #f2dece;
+      --ciel:     #adbcc3;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--espresso);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem 5rem;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.6rem;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    /* ── LOGO ── */
+    .logo-wrap {
+      width: 300px;
+      max-width: 90vw;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── ORNAMENTAL DIVIDER ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--espresso);
+      opacity: 0.12;
+    }
+
+    .ornament-diamond {
+      width: 5px;
+      height: 5px;
+      border: 1px solid var(--espresso);
+      opacity: 0.3;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── TAGLINE ── */
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.28em;
+      color: var(--espresso);
+      opacity: 0.6;
+    }
+
+    /* ── EMAIL SECTION ── */
+    .email-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+      width: 100%;
+    }
+
+    .email-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      opacity: 0.38;
+    }
+
+    .form-row {
+      display: flex;
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid rgba(51, 37, 27, 0.18);
+      transition: border-color 0.3s;
+    }
+
+    .form-row:focus-within {
+      border-color: rgba(51, 37, 27, 0.45);
+    }
+
+    .form-row input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0.95rem 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--espresso);
+    }
+
+    .form-row input[type="email"]::placeholder {
+      color: rgba(51, 37, 27, 0.28);
+    }
+
+    .form-row button {
+      flex-shrink: 0;
+      background: var(--espresso);
+      border: none;
+      padding: 0.95rem 1.5rem;
+      color: var(--lait);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .form-row button:hover:not(:disabled) {
+      background: var(--griotte);
+    }
+
+    .form-row button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ── SUCCESS STATE ── */
+    #success-msg {
+      display: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      color: var(--ciel);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: fixed;
+      bottom: 1.75rem;
+      font-size: 0.52rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(51, 37, 27, 0.18);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 480px) {
+      .logo-wrap { width: 230px; }
+      .form-row button { padding: 0.95rem 1rem; letter-spacing: 0.18em; }
+      .tagline { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!--
+      LOGO
+      Place your logo file (logo.png) in the same directory as this HTML file.
+      For best results, export a version with a transparent background.
+      The white-background version also works since the page background is white.
+    -->
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Arch Ann" />
+    </div>
+
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+
+    <p class="tagline">building something new</p>
+
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+
+    <!-- EMAIL SIGNUP -->
+    <div class="email-section">
+      <span class="email-label">Be the first to know</span>
+
+      <!--
+        FORMSPREE SETUP
+        1. Go to formspree.io and create a free account
+        2. Create a new form — copy the Form ID (looks like "xpwzabcd")
+        3. Replace YOUR_FORM_ID below with that ID
+      -->
+      <form
+        class="form-row"
+        id="email-form"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+      >
+        <input
+          type="email"
+          name="email"
+          placeholder="your email address"
+          required
+          autocomplete="email"
+        />
+        <button type="submit" id="submit-btn">Notify Me</button>
+      </form>
+
+      <p id="success-msg">Thank you — we'll be in touch.</p>
+    </div>
+
+  </div>
+
+  <footer>&copy; 2026 Arch Ann</footer>
+
+  <script>
+    const form      = document.getElementById('email-form');
+    const successMsg = document.getElementById('success-msg');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = '...';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          throw new Error();
+        }
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Notify Me';
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
